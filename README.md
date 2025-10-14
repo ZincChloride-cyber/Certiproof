@@ -11,7 +11,7 @@
 
 **Built for**: [WaveHack by AKINDO](https://app.akindo.io/wave-hacks/ENDGJ468Ktzmv9wNk?tab=products)
 
-**Live Demo**: [https://certiproof-demo.vercel.app](https://certiproof-demo.vercel.app)
+**Live Demo**: [https://certiproof-demo.vercel.app](https://certiproof-omega.vercel.app/)
 
 **Smart Contract**: [0x01d6C118f575F42EDB02A3e7d10dbD98B3786467](https://amoy.polygonscan.com/address/0x01d6C118f575F42EDB02A3e7d10dbD98B3786467)
 
