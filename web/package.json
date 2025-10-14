@@ -6,7 +6,8 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "lint": "next lint"
+    "lint": "next lint",
+    "postinstall": "echo 'Web dependencies installed successfully'"
   },
   "dependencies": {
     "@rainbow-me/rainbowkit": "2.1.4",
