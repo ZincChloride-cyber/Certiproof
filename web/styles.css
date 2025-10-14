@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0b10;
+  --fg: #f5f7fb;
+}
+body { background: var(--bg); color: var(--fg); }
+.container { max-width: 960px; margin: 0 auto; padding: 1.25rem; }
+.card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1rem; }
+.btn { @apply px-4 py-2 rounded bg-purple-600 hover:bg-purple-500 text-white; }
+.input { @apply w-full px-3 py-2 rounded bg-black/30 border border-white/10; }
+.label { @apply text-sm text-white/80; }

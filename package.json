@@ -1,0 +1,42 @@
+{
+  "name": "certiproof",
+  "version": "1.0.0",
+  "description": "Blockchain certificate verification platform using Soulbound Tokens",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:contracts\" \"npm run dev:web\"",
+    "dev:contracts": "cd contracts && npm run dev",
+    "dev:web": "cd web && npm run dev",
+    "build": "npm run build:contracts && npm run build:web",
+    "build:contracts": "cd contracts && npm run build",
+    "build:web": "cd web && npm run build",
+    "test": "cd contracts && npm test",
+    "deploy": "cd contracts && npm run deploy:amoy",
+    "install:all": "npm install && cd contracts && npm install && cd ../web && npm install",
+    "clean": "cd contracts && npm run clean && cd ../web && rm -rf .next"
+  },
+  "keywords": [
+    "blockchain",
+    "certificates",
+    "soulbound-tokens",
+    "polygon",
+    "verification",
+    "education",
+    "web3",
+    "solidity",
+    "nextjs"
+  ],
+  "author": "CertiProof Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/certiproof/certiproof.git"
+  },
+  "bugs": {
+    "url": "https://github.com/certiproof/certiproof/issues"
+  },
+  "homepage": "https://certiproof-demo.vercel.app"
+}
