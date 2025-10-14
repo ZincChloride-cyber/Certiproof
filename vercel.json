@@ -1,17 +1,8 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "web/package.json",
-      "use": "@vercel/next"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/web/$1"
-    }
-  ],
+  "buildCommand": "cd web && npm run build",
+  "outputDirectory": "web/.next",
+  "installCommand": "cd web && npm install",
+  "framework": "nextjs",
   "env": {
     "NEXT_PUBLIC_AMOY_RPC": "https://rpc-amoy.polygon.technology",
     "NEXT_PUBLIC_CONTRACT_ADDRESS": "0x01d6C118f575F42EDB02A3e7d10dbD98B3786467"
