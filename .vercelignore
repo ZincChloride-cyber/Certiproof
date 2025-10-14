@@ -1,0 +1,6 @@
+contracts/
+node_modules/
+*.log
+.env
+.env.local
+.git/

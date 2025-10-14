@@ -3,16 +3,13 @@
   "builds": [
     {
       "src": "web/package.json",
-      "use": "@vercel/next",
-      "config": {
-        "distDir": ".next"
-      }
+      "use": "@vercel/next"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "web/$1"
+      "dest": "/web/$1"
     }
   ],
   "env": {
