@@ -1,7 +1,9 @@
 {
     "version": 2,
-    "rootDirectory": "web",
     "framework": "nextjs",
-    "buildCommand": "npm run build",
-    "outputDirectory": ".next"
+    "rootDirectory": "web",
+    "buildCommand": "next build",
+    "outputDirectory": ".next",
+    "installCommand": "npm install"
   }
+  
