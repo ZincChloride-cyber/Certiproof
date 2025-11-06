@@ -31,6 +31,7 @@ contract CredentialSBT is ERC721, AccessControl {
     error NotTransferable();
     error NotOwnerOrAdmin();
     error NotIssuer();
+    error InvalidToken();
 
     constructor(string memory name_, string memory symbol_, address admin) ERC721(name_, symbol_) {
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
@@ -73,24 +74,24 @@ contract CredentialSBT is ERC721, AccessControl {
 
     function revoke(uint256 tokenId) external {
         if (!hasRole(ISSUER_ROLE, msg.sender) && !hasRole(DEFAULT_ADMIN_ROLE, msg.sender)) revert NotIssuer();
-        require(_ownerOf(tokenId) != address(0), "Invalid token");
+        if (_ownerOf(tokenId) == address(0)) revert InvalidToken();
         _credentials[tokenId].revoked = true;
         emit Revoked(tokenId, msg.sender);
     }
 
     function burn(uint256 tokenId) external {
-        require(ownerOf(tokenId) == msg.sender || hasRole(DEFAULT_ADMIN_ROLE, msg.sender), "Not authorized");
+        if (ownerOf(tokenId) != msg.sender && !hasRole(DEFAULT_ADMIN_ROLE, msg.sender)) revert NotOwnerOrAdmin();
         _burn(tokenId);
         delete _credentials[tokenId];
     }
 
     function tokenURI(uint256 tokenId) public view override returns (string memory) {
-        require(_ownerOf(tokenId) != address(0), "Invalid token");
+        if (_ownerOf(tokenId) == address(0)) revert InvalidToken();
         return _credentials[tokenId].uri;
     }
 
     function getCredential(uint256 tokenId) external view returns (Credential memory data, address owner) {
-        require(_ownerOf(tokenId) != address(0), "Invalid token");
+        if (_ownerOf(tokenId) == address(0)) revert InvalidToken();
         return (_credentials[tokenId], ownerOf(tokenId));
     }
 
